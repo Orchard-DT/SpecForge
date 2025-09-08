@@ -159,7 +159,8 @@ def process_sharegpt4v_row(row) -> Dict:
 
 def load_dataset_from_path(data_path: Path):
     suffix = data_path.suffix.split(".")[1]
-    ds = load_dataset(suffix, data_files=str(data_path), split="train")
+    print(f"{suffix=}")
+    ds = load_dataset(suffix, data_files=str(data_path), split="train", streaming=True)
     return ds
 
 
@@ -252,7 +253,7 @@ def main():
         ds = ds.select(range(args.sample_size))
         print(f"Processing {args.sample_size} samples from the dataset {args.dataset}")
     if args.split_eval:
-        ds = ds.train_test_split(test_size=0.05)
+        ds = ds.train_test_split(test_size=args.test_size)
         train_ds = ds["train"]
         test_ds = ds["test"]
     else:
